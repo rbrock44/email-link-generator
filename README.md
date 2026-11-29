@@ -1,35 +1,34 @@
-# EmailLinkGenerator
+# Email Link Generator
 
 > This project helps create email mail to links with parameters <br/>
-> [Live - EmailLinkGenerator Website](https://email-link-generator.ryan-brock.com/)
+> [Live - Email Link Generator](https://email-link-generator.ryan-brock.com/)
 
-Screenshots:
 ![preview](/screenshots/main.png)
-![generated](/screenshots/generated.png)
 
 ---
 
-## 📚 Table of Contents
+## Table of Contents
 
-- [What's My Purpose?](#-whats-my-purpose)
-- [How to Use](#-how-to-use)
-- [Technologies](#-technologies)
-- [Getting Started (Local Setup)](#-getting-started-local-setup)
+- [What's My Purpose?](#whats-my-purpose)
+- [How to Use](#how-to-use)
+- [Technologies](#technologies)
+- [Getting Started (Local Setup)](#getting-started-local-setup)
   - [Run Locally](#run-locally)
   - [Test](#test)
-  - [GitHub Hooks](#github-hooks)
+  - [GitHub Actions](#github-actions)
   - [Build](#build)
   - [Deploy](#deploy)
+- [How to Contribute](#how-to-contribute)
 
 ---
 
-## 🧠 What's My Purpose?
+## What's My Purpose?
 
-This is a server side single-page angular frontend created to assist in creating mail to email links that I needed for another application
+This is a prerendered single-page Angular frontend created to assist in creating mail to email links that I needed for another application
 
 ---
 
-## 🚦 How to Use
+## How to Use
 
 Fill out fields and hit the generate link button, a link below with a copy button will appear <br/><br/>
 
@@ -38,12 +37,11 @@ Fill out fields and hit the generate link button, a link below with a copy butto
 - `Body` - The body of the email
 
 Screenshots:
-![preview](/screenshots/main.png)
 ![generated](/screenshots/generated.png)
 
 ---
 
-## 🛠 Technologies
+## Technologies
 
 - Framework: `Angular 18`
 - Testing: `Karma`
@@ -51,12 +49,10 @@ Screenshots:
 
 ---
 
-## 🚀 Getting Started (Local Setup)
+## Getting Started (Local Setup)
 
-* Install [node](https://nodejs.org/en) - v18 is needed (v20 also works)
-* Clone [repo](https://github.com/rbrock44/email-link-generator)
-
----
+- Install [Node](https://nodejs.org/en) 22 (the version CI uses)
+- Clone the [repo](https://github.com/rbrock44/email-link-generator)
 
 ### Run Locally
 
@@ -65,33 +61,37 @@ npm install
 npm start
 ```
 
----
+Opens at `http://localhost:4200`.
 
 ### Test
 
-- Unit
-    - `ng test` || `npm run test`
-- Integration
-    - `ng e2e` || `npm run e2e`
+```
+npm test
+```
 
----
+Unit tests run with Karma. CI does not run them yet.
 
-### Github Hooks
+### GitHub Actions
 
-- Build
-    - Trigger: On Push to Main
-    - Action(s): Builds application then kicks off gh page action to deploy build output
-
----
+- `deploy.yml`
+    - Trigger: push to `master`
+    - Steps: installs dependencies, builds with `npm run deploy`, adds the `CNAME`, publishes `dist/email-link-generator/browser` to GitHub Pages
 
 ### Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```
+npm run build
+```
 
----
+Output goes to `dist/email-link-generator/`.
 
 ### Deploy
 
-Run `npm run prod` to build and deploy the project. Make sure to be on `master` and that it is up to date before running the command. It's really meant to be a CI/CD action
+Pushing to `master` deploys through GitHub Actions. `npm run prod` builds and publishes from your machine with `gh-pages`, but CI is the normal path.
 
 ---
+
+## How to Contribute
+
+Found a typo or a small, obvious fix? Open a PR directly.
+Want to change behavior or add something bigger? Open an issue first so we can talk it through before you put in the work.
